@@ -8,13 +8,13 @@ first_name: Pei
 last_name: Peng
 # contact_note: >
 #   You can even add a little note about which of these is the best way to reach you.
-description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
+description: >-
+  Pei Peng is a Ph.D. student at Nanjing University of Aeronautics and Astronautics
+  studying multimodal reasoning, causal inference, and machine learning.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-  Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
-keywords: jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
+keywords: Pei Peng, 彭沛, NUAA, multimodal reasoning, causal inference, machine learning
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: pp.jpg # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -47,10 +47,10 @@ repo_trophies:
 # -----------------------------------------------------------------------------
 
 navbar_fixed: true
-footer_fixed: true
+footer_fixed: false
 search_enabled: true
 socials_in_search: true
-posts_in_search: true
+posts_in_search: false
 bib_search: true
 
 # Dimensions
@@ -123,7 +123,7 @@ kramdown:
       start_line: 1
 
 # Includes & excludes
-include: ["_pages"]
+include: ["_pages", "_scripts/search.liquid.js"]
 exclude:
   - bin/
   - CONTRIBUTING.md
@@ -139,6 +139,20 @@ exclude:
   - lighthouse_results/
   - package.json
   - package-lock.json
+  # Keep the theme's demo content out of the published site and sitemap.
+  - _posts/
+  - _projects/
+  - _books/
+  - assets/html/relativity.html
+  - assets/plotly/demo.html
+  - assets/jupyter/blog.ipynb
+  - assets/pdf/example_pdf.pdf
+  - assets/json/table_data.json
+  - assets/video/tutorial_al_folio.mp4
+  - assets/video/pexels-engin-akyurt-6069112-960x540-30fps.mp4
+  - assets/audio/epicaly-short-113909.mp3
+  - assets/bibliography/2018-12-22-distill.bib
+  - requirements.txt
   - _pages/about_einstein.md
   - _pages/projects.md
   - _pages/repositories.md
@@ -146,6 +160,9 @@ exclude:
   - _pages/profiles.md
   - _pages/books.md
   - _pages/dropdown.md
+  - _pages/cv.md
+  - assets/pdf/resume.pdf
+  - assets/json/resume.json
   - purgecss.config.js
   - README.md
   - readme_preview/
@@ -243,6 +260,8 @@ scholar:
   details_link: Details
 
   query: "@*"
+  sort_by: [year, date]
+  order: descending
   group_by: year
   group_order: descending
 
@@ -275,6 +294,7 @@ filtered_bibtex_keywords:
     poster,
     preview,
     selected,
+    selected_last,
     slides,
     supp,
     video,
@@ -282,7 +302,7 @@ filtered_bibtex_keywords:
   ]
 
 # Maximum number of authors to be shown for each publication (more authors are visible on click)
-max_author_limit: 3 # leave blank to always show all authors
+max_author_limit: # show all authors in publication order
 more_authors_animation_delay: 10 # more authors are revealed on click using animation; smaller delay means faster animation
 
 # Enables publication thumbnails. If disabled, none of the publications will display thumbnails, even if specified in the bib entry.
@@ -583,20 +603,4 @@ third_party_libraries:
 # Get external JSON data
 # -----------------------------------------------------------------------------
 
-jekyll_get_json:
-  - data: resume
-    json: assets/json/resume.json # it can also be an url
-
-jsonresume:
-  - basics
-  - work
-  - education
-  - publications
-  - projects
-  - volunteer
-  - awards
-  - certificates
-  - skills
-  - languages
-  - interests
-  - references
+jekyll_get_json: []

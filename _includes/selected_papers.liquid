@@ -1,3 +1,4 @@
 <div class="publications">
-  {% bibliography --group_by none --query @*[selected=true]* %}
+  {% bibliography --group_by none --query @*[selected=true&&selected_last!=true]* %}
+  {% bibliography --group_by none --query @*[selected=true&&selected_last=true]* %}
 </div>

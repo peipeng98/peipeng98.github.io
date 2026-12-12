@@ -78,30 +78,20 @@ ninja.data = [
       },
     {%- endfor -%}
   {%- endif -%}
-  {%- for collection in site.collections -%}
-    {%- if collection.label != 'posts' -%}
-      {%- for item in collection.docs -%}
-        {
-          {%- if item.inline -%}
-            {%- assign title = item.content | newline_to_br | replace: "<br />", " " | replace: "<br/>", " " | strip_html | strip_newlines | escape | strip -%}
-          {%- else -%}
-            {%- assign title = item.title | newline_to_br | replace: "<br />", " " | replace: "<br/>", " " | strip_html | strip_newlines | escape | strip -%}
-          {%- endif -%}
-          id: "{{ collection.label }}-{{ title | slugify }}",
-          title: '{{ title | escape | emojify | truncatewords: 13 }}',
-          description: "{{ item.description | strip_html | strip_newlines | escape | strip }}",
-          section: "{{ collection.label | capitalize }}",
-          {%- unless item.inline -%}
-            handler: () => {
-              window.location.href = "{{ item.url | relative_url }}";
-            },
-          {%- endunless -%}
-        },
-      {%- endfor -%}
-    {%- endif -%}
+  {%- assign updates = site.news | sort: 'date' | reverse -%}
+  {%- for item in updates -%}
+    {
+      id: "news-{{ item.slug | slugify }}",
+      title: {{ item.content | markdownify | strip_html | strip | jsonify }},
+      section: "Academic News",
+      handler: () => {
+        window.location.href = "{{ '/news/' | relative_url }}#news-{{ item.slug | slugify }}";
+      },
+    },
   {%- endfor -%}
   {%- if site.socials_in_search -%}
     {%- for social in site.data.socials -%}
+      {%- if social[0] == 'wechat_qr' -%}{%- continue -%}{%- endif -%}
       {%- case social[0] -%}
         {%- when "acm_id" -%}
           {%- assign social_id = "social-acm" -%}

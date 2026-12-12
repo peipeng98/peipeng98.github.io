@@ -1,8 +1,9 @@
 ---
 layout: post
-date: 2022-11-26 18:00:00-0400
+title: Semi-supervised discriminant embedding in kernel space
+date: 2022-12-26 12:00:00 +0800
 inline: true
 related_posts: false
 ---
 
-Our first-author paper has been accepted by NEURAL COMPUT APPL (CCF-C,Q2) journal.
+My first-author paper on [semi-supervised discriminant embedding](https://link.springer.com/article/10.1007/s00521-022-08134-z) appeared online in **Neural Computing and Applications**.
